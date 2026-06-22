@@ -18,50 +18,51 @@ ig it is the same fileread function as mine
 */
 
 func FileRead(filename string) (map[int][]string, error) {
-	file, err := os.Open(filename)
+	file, err := os.Open(filename) //trying to open file and checking for the error
 
 	if err != nil {
 		return nil, err
 	}
-	defer file.Close()
+	defer file.Close() //1. function returns values if err exists. 2. defer closing file. 3. function fully exits
 
-	scanner := bufio.NewScanner(file)
+	scanner := bufio.NewScanner(file) //wrapping the file into scanner - tool for reading file line by line
 
-	n := 32
+	n := 32 //first printable symbol in ascii
 	m := make(map[int][]string)
-
-	for scanner.Scan() {
-		text := scanner.Text()
-		if len(text) > 1 {
+	text := ""
+	for scanner.Scan() { //reading file line by line
+		text = scanner.Text() //assigning the value of the row to the variable text
+		if len(text) > 1 {    //just checking for the '\n'
 			m[n] = append(m[n], text)
 		}
 
-		if len(m[n]) == 8 {
+		if len(m[n]) == 8 { //each symbol in file is consisting from 8 rows, and if map of certain symbols is full, we start from the next symbol
 			n++
 		}
 	}
-	if err := scanner.Err(); err != nil {
+	if err := scanner.Err(); err != nil { //catching an error from the file if exists
 		return nil, fmt.Errorf("Error scanning file: %v", err)
 	}
 
 	return m, nil
 }
 
-/* renderer function
- */
+/*
+Renderer function
+*/
 
 func PrintAscii(text string, symbols map[int][]string) string {
 	var result string
 
-	parts := strings.Split(text, "\n")
+	parts := strings.Split(text, "\n") //handling multi-line input
 
 	for _, part := range parts {
-		if part == "" {
+		if part == "" { //if line is empty just adding newline
 			result += "\n"
 			continue
 		}
 
-		for i := 0; i < 8; i++ {
+		for i := 0; i < 8; i++ { //iterating the whole word and adding a first values of arrays of each symbol stored in array
 			for _, char := range part {
 				result += symbols[int(char)][i]
 			}
@@ -71,7 +72,3 @@ func PrintAscii(text string, symbols map[int][]string) string {
 
 	return result
 }
-
-/* just a main function
-where all the functions are used
-*/

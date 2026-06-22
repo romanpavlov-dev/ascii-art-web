@@ -1,27 +1,50 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title> Ascii-Art-Web</title>
+        <title>Ascii-Art-Web</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+    </style>
     </head>
 
 
 <body>
-    <br><br>
-    <br><br>
-    <br><br>
+    <br>
+    <br>
+    <br>
     <input type = "text" id = "myTextbox" placeholder="Type something...">
 
-    <br><br>
-
-    <input type = "radio" id = "option1" name = "choice" value = "standard.txt" >
-    <label for = "option1">Standard</label>
     <br>
-    <input type = "radio" id = "option2" name = "choice" value = "shadow.txt" >
-    <label for = "option1">Shadow</label>
     <br>
-    <input type = "radio" id = "option3" name = "choice" value = "thinkertoy.txt" >
-    <label for = "option1">Thinkertoy</label>
     <br>
+    <br>
+    <div style="display: flex; gap: 16px;">
+    <div>
+        <input type="radio" id="option1" name="choice" value="standard.txt">
+        <label for="option1">Standard</label>
+    </div>
+    <div>
+        <input type="radio" id="option2" name="choice" value="shadow.txt">
+        <label for="option2">Shadow</label>
+    </div>
+    <div>
+        <input type="radio" id="option3" name="choice" value="thinkertoy.txt">
+        <label for="option3">Thinkertoy</label>
+    </div>
+</div>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+    
     
     <pre id ="output"></pre>
 
@@ -53,7 +76,8 @@
             
             .then(response => response.json())
             .then(data => {
-                document.getElementById('output').textContent = data.result;
+                sessionStorage.setItem('asciiResult', data.result);
+                window.location.href = '/result.html';
             })
             .catch(error => console.error('Error:', error));
 
